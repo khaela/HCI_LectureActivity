@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interaction Design Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="topbar shell">
+        <div class="identity">
+          <span class="logo">ID</span>
+          <div>
+            <strong>Interaction Lab</strong
+            ><small>Human-Computer Interaction - Lee</small>
+          </div>
+        </div>
+        <span class="tag">Student activity</span>
+      </div>
+    </header>
+    <main class="shell layout">
+      <aside id="sidebar">
+        <div class="side-sticky">
+          <span class="eyebrow">YOUR WORKSPACE</span>
+          <h2>Activity overview</h2>
+          <nav>
+            <a href="#student"><span>01</span> Student information</a
+            ><a href="#application"><span>02</span> Application design</a
+            ><a href="#interactions"><span>03</span> Interaction methods</a
+            ><a href="#reflect"><span>04</span> Reflection</a>
+          </nav>
+          <div class="progress-box">
+            <div class="progress-title">
+              <strong>Your progress</strong><span id="percent">0%</span>
+            </div>
+            <progress id="progress" max="100" value="0"></progress
+            ><small id="progressHint">Complete all four sections.</small>
+          </div>
+          <div class="tip">
+            <strong>Before you submit</strong>
+            <p>
+              Choose at least three interactions. Explain what the user does,
+              what happens, and why it is useful.
+            </p>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <div class="intro" id="intro">
+          <span class="eyebrow">DESIGN EXERCISE · 01</span>
+          <h1>Design the interaction.</h1>
+          <p>
+            Choose a mobile application and decide how people will use it. Turn
+            your ideas into a report ready for submission.
+          </p>
+          <div class="intro-meta">
+            <span>4 application categories</span
+            ><span>12 interaction methods</span><span>PDF output</span>
+          </div>
+        </div>
+        <form id="activity">
+          <section class="panel" id="student">
+            <div class="section-head">
+              <span class="number">01</span>
+              <div>
+                <h2>Student information</h2>
+                <p>Tell us who is completing this activity.</p>
+              </div>
+            </div>
+            <div class="fields">
+              <label
+                >Full name <span class="required">*</span
+                ><input
+                  id="name"
+                  required
+                  placeholder="Last name, First name"
+                  autocomplete="name" /></label
+              ><label
+                >Section <span class="required">*</span
+                ><input id="section" required placeholder="Course and section"
+              /></label>
+            </div>
+          </section>
+          <section class="panel" id="application">
+            <div class="section-head">
+              <span class="number">02</span>
+              <div>
+                <h2>Choose your application</h2>
+                <p>Select one category to design for.</p>
+              </div>
+            </div>
+            <div id="categories" class="choices category-grid"></div>
+            <label
+              >Proposed application name <span class="optional">Optional</span
+              ><input id="appName" placeholder="Give your application a name"
+            /></label>
+          </section>
+          <section class="panel" id="interactions">
+            <div class="section-head">
+              <span class="number">03</span>
+              <div>
+                <h2>Design the interactions</h2>
+                <p>Choose at least three methods that fit your application.</p>
+              </div>
+            </div>
+            <div id="methods" class="choices methods-grid"></div>
+            <p id="count" role="status"></p>
+            <div id="answers"></div>
+          </section>
+          <section class="panel" id="reflect">
+            <div class="section-head">
+              <span class="number">04</span>
+              <div>
+                <h2>Reflect on your design</h2>
+                <p>Explain the reasoning behind your choices.</p>
+              </div>
+            </div>
+            <label
+              >Which interaction is most important for your application, and
+              why? <span class="required">*</span
+              ><textarea
+                id="reflection"
+                required
+                rows="4"
+                placeholder="Explain your design decision..."
+              ></textarea>
+            </label>
+          </section>
+          <div class="actionbar">
+            <p id="status" role="status" class="muted">
+              Your answers are stored on this device.
+            </p>
+            <div class="actions">
+              <button type="button" class="secondary" id="reset">
+                Clear answers</button
+              ><button type="submit">
+                Generate answer report <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <section id="result" hidden>
+          <div class="result-head no-print">
+            <div>
+              <span class="eyebrow">STUDENT OUTPUT</span>
+              <h1>Your design report</h1>
+              <p>Review your answers before saving.</p>
+            </div>
+            <div class="actions">
+              <button id="edit" class="secondary">Edit answers</button
+              ><button id="print">Save as PDF / Print</button>
+            </div>
+          </div>
+          <article id="report" class="panel"></article>
+          <p class="muted no-print">
+            In the print dialog, choose Save as PDF as the destination.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="shell">
+      Human-Computer Interaction <span>·</span> Interaction Design Activity
+    </footer>
+  </body>
+</html>
